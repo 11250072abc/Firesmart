@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Laporan Kebakaran dan Penyelamatan</title>
+</head>
+<body>
+    <h1>Form Laporan Kebakaran dan Penyelamatan</h1>
+
+    <form id="fire-report-form" action="https://your-n8n-instance.com/webhook/submit-form" method="POST">
+        <label for="tanggal">Tanggal Kejadian:</label>
+        <input type="text" id="tanggal" name="tanggal" placeholder="dd/mm/yyyy" required><br><br>
+
+        <label for="pos">Pos/UPT yang Menangani:</label>
+        <select name="pos" id="pos" required>
+            <option value="">Select an option...</option>
+            <option value="Pos A">Pos A</option>
+            <option value="Pos B">Pos B</option>
+        </select><br><br>
+
+        <label for="regu">Regu:</label>
+        <select name="regu" id="regu" required>
+            <option value="">Select an option...</option>
+            <option value="Regu 1">Regu 1</option>
+            <option value="Regu 2">Regu 2</option>
+        </select><br><br>
+
+        <label for="name">Nama Korban:</label>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="nik">NIK Korban:</label>
+        <input type="text" id="nik" name="nik" required><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        // Menambahkan Basic Auth Header sebelum mengirim form
+        document.getElementById("fire-report-form").addEventListener("submit", function(event) {
+            event.preventDefault(); // Mencegah form untuk submit default
+
+            // Menyusun data form
+            const formData = new FormData(this);
+
+            // Menyusun header Authorization dengan Basic Auth (username: password)
+            const username = 'admin';  // Ganti dengan username Anda
+            const password = 'password123';  // Ganti dengan password Anda
+
+            const headers = new Headers();
+            headers.append("Authorization", "Basic " + btoa(username + ":" + password));
+
+            // Mengirimkan form menggunakan fetch dengan Basic Auth di header
+            fetch(this.action, {
+                method: 'POST',
+                headers: headers,
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => alert('Form Submitted Successfully'))
+            .catch(error => alert('Error: ' + error));
+        });
+    </script>
+</body>
+</html>
